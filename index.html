@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>食趣 FoodLore - 餐桌上的社交破冰神器</title>
+    <meta name="description" content="每一道菜，都是一个未讲完的故事。AI 视觉识别 + 创意写作，解决餐桌冷场。">
+    <meta name="keywords" content="食趣, FoodLore, 社交破冰, AI, 美食故事, 创意写作">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="食趣 FoodLore">
+    <meta property="og:description" content="餐桌上的“气氛组”，用 AI 讲出美食背后的疯癫故事。">
+    
+    <!-- Twitter -->
+    <meta name="twitter:title" content="食趣 FoodLore">
+    <meta name="twitter:description" content="餐桌上的“气氛组”，用 AI 讲出美食背后的疯癫故事。">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+    
+    <!-- html2canvas for poster generation -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <!-- Chart.js for any future data viz -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+    <script>const ChartJS = window.Chart;</script>
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --color-neon-pink: #ff2a6d;
+            --color-neon-blue: #05d9e8;
+            --color-neon-yellow: #f9e049;
+            --color-deep-purple: #2b0642;
+            --color-grid-line: rgba(5, 217, 232, 0.2);
+            --font-display: 'Courier New', Courier, monospace; 
+        }
+    }
+
+    @layer base {
+        body {
+            background-color: #120421;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center top;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .neon-text-pink {
+            color: var(--color-neon-pink);
+            text-shadow: 0 0 5px var(--color-neon-pink), 0 0 10px var(--color-neon-pink);
+        }
+        
+        .neon-text-blue {
+            color: var(--color-neon-blue);
+            text-shadow: 0 0 5px var(--color-neon-blue), 0 0 10px var(--color-neon-blue);
+        }
+
+        .neon-border {
+            box-shadow: 0 0 5px var(--color-neon-blue), inset 0 0 5px var(--color-neon-blue);
+            border: 1px solid var(--color-neon-blue);
+        }
+
+        .retro-card {
+            background: rgba(43, 6, 66, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--color-neon-pink);
+            box-shadow: 5px 5px 0px var(--color-neon-blue);
+        }
+
+        /* Glitch effect animation classes could be added here */
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px var(--color-neon-pink); }
+            50% { opacity: 0.8; text-shadow: 0 0 20px var(--color-neon-pink); }
+        }
+        
+        .animate-pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+    }
+
+    @layer components {
+        .btn-retro {
+            @apply px-6 py-3 font-bold text-black uppercase tracking-wider transition-transform active:scale-95;
+            background-color: var(--color-neon-blue);
+            box-shadow: 4px 4px 0px var(--color-neon-pink);
+            font-family: var(--font-display);
+        }
+        .btn-retro:hover {
+            @apply translate-x-[-2px] translate-y-[-2px];
+            box-shadow: 6px 6px 0px var(--color-neon-pink);
+        }
+        
+        .btn-icon-circle {
+            @apply w-12 h-12 rounded-full flex items-center justify-center transition-colors;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .btn-icon-circle:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="utils/flavorEngine.js"></script>
+    <script type="text/babel" src="components/Header.js"></script>
+    <script type="text/babel" src="components/Home.js"></script>
+    <script type="text/babel" src="components/Analyzing.js"></script>
+    <script type="text/babel" src="components/Poster.js"></script>
+    <script type="text/babel" src="components/Result.js"></script>
+    <script type="text/babel" src="components/History.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>

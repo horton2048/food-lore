@@ -1,0 +1,25 @@
+[
+  {
+    "name": "food_history",
+    "fields": [
+      {
+        "name": "DishName",
+        "type": "text",
+        "description": "The name of the identified dish",
+        "options": null
+      },
+      {
+        "name": "Stories",
+        "type": "rich_text",
+        "description": "JSON string of the generated stories",
+        "options": null
+      },
+      {
+        "name": "ImageBase64",
+        "type": "rich_text",
+        "description": "Compressed base64 image of the dish",
+        "options": null
+      }
+    ]
+  }
+]
